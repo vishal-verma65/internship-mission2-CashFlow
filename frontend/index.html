@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CashFlow</title>
+
+  <meta name="description" content="Track your salary and expenses in real-time with CashFlow. Visualize spending with charts, switch currencies, and export monthly PDF reports.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="CashFlow">
+
+  <!-- CSS (loading first to prevent FOUC) -->
+  <link rel="stylesheet" href="./src/style.css" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+</head>
+
+<body>
+
+  <!-- nav -->
+  <nav class="header">
+    <span class="header-brand">CashFlow</span>
+    <div class="header-actions">
+      <select id="currencySelect" onchange="convertCurrency()" class="select">
+        <option value="INR">₹ INR</option>
+        <option value="USD">$ USD</option>
+        <option value="EUR">€ EUR</option>
+      </select>
+      <button onclick="downloadPDF()" class="btn-outline">↓ PDF</button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <!--left side-->
+    <div class="column">
+
+      <!-- salary Card -->
+      <div class="card">
+        <p class="label">Monthly Salary</p>
+        <input
+          id="salaryInput"
+          type="number"
+          placeholder="Enter your salary…"
+          oninput="updateSalary()"
+          class="input"
+          style="margin-top: 0.5rem;"
+        />
+      </div>
+
+      <!-- Add Expense Card -->
+      <div class="card">
+        <p class="label">Add Expense</p>
+        <div class="expense-inputs" style="margin-top: 0.5rem;">
+          <input id="expName"   type="text"   placeholder="Name"   class="input" />
+          <input id="expAmount" type="number" placeholder="Amount" class="input" />
+        </div>
+        <p id="errorMsg" class="label" style="color: var(--color-danger); margin-top: 0.5rem; display: none;"></p>
+        <button onclick="addExpense()" class="btn" style="margin-top: 0.75rem; width: 100%;">+ Add</button>
+      </div>
+
+      <!-- Expense List Card -->
+      <div class="card column-full">
+        <p class="label">Expenses</p>
+        <ul id="expenseList" class="expense-list">
+          <!-- for expense list -->
+        </ul>
+        <p id="emptyMsg" class="label" style="color: var(--color-dim); margin-top: 1rem; text-align: center;">No expenses yet.</p>
+      </div>
+
+    </div>
+
+    <!-- right side -->
+    <div class="column">
+
+      <!-- summary Cards -->
+      <div class="summary-grid">
+        <div class="stat-card" style="border-color: rgba(96, 192, 240, 0.3);">  
+          <p class="stat-label" style="color: var(--color-sky);">Salary</p>
+          <p id="displaySalary" class="stat-val" style="color: var(--color-sky);">₹0</p>
+        </div>
+        <div class="stat-card" style="border-color: rgba(240, 112, 96, 0.3);">  
+          <p class="stat-label" style="color: var(--color-danger);">Spent</p>
+          <p id="displayExpenses" class="stat-val" style="color: var(--color-danger);">₹0</p>
+        </div>
+        <div class="stat-card" style="border-color: rgba(144, 224, 160, 0.3);">  
+          <p class="stat-label" style="color: var(--color-mint);">Left</p>
+          <p id="displayBalance" class="stat-val" style="color: var(--color-mint);">₹0</p>
+        </div>
+      </div>
+
+      <!-- budget alerts -->
+      <p id="budgetAlert" class="hidden" style="color: var(--color-danger); font-size: 0.75rem; border: 1px solid var(--color-danger); border-color: rgba(240, 112, 96, 0.3); background-color: rgba(240, 112, 96, 0.05); border-radius: 0.25rem; padding: 0.75rem 0.75rem;">
+        ⚠ Less than 10% of salary remaining!
+      </p>
+
+      <p id="budgetCleared" class="hidden" style="color: var(--color-danger); font-size: 0.75rem; border: 1px solid var(--color-danger); border-color: rgba(240, 112, 96, 0.3); background-color: rgba(240, 112, 96, 0.05); border-radius: 0.25rem; padding: 0.75rem 0.75rem;">
+        ⚠ You spent all your salary!
+      </p>
+
+      <p id="budgetNegative" class="hidden" style="color: var(--color-danger); font-size: 0.75rem; border: 1px solid var(--color-danger); border-color: rgba(240, 112, 96, 0.3); background-color: rgba(240, 112, 96, 0.05); border-radius: 0.25rem; padding: 0.75rem 0.75rem;">
+        ⚠ You are in debt, your balance is in negative!
+      </p>
+
+      <!-- chart Card -->
+      <div class="card chart-container">
+        <canvas id="myChart" width="200" height="200"></canvas>
+      </div>
+
+      <!-- progress Bar -->
+      <div class="card">
+        <div class="progress-header">
+          <span>Budget used</span>
+          <span id="progressLabel">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
